@@ -1,56 +1,32 @@
-# Showroom — Invoices
+# BISWAJIT POWER HUB
 
-Mobile-first **invoice / payment tracker** for a showroom: list by month or financial year, record sales, track due amounts, call/WhatsApp links, optional **Supabase** cloud sync, **PWA** install support.
+A small site for a low-speed electric scooty showroom in Berhampore, West Bengal.
 
-## Stack
+Public pages list the models. Staff add, edit, and delete them at `/admin`.
 
-- React 19, TypeScript, Vite 8, React Router 7  
-- Supabase (Postgres + anon/publishable key) when `VITE_*` env vars are set; otherwise **localStorage**  
-- Deploy: **Vercel** (see `vercel.json` SPA rewrite)  
-- DB schema: `supabase/migrations/20260401000000_sales.sql`
+`main` is still the invoice tracker until the showroom pull request is merged.
 
-## Scripts
+## Run
 
-| Command | Purpose |
-|--------|---------|
-| `npm run dev` | Local dev server |
-| `npm run build` | Typecheck + production build (`dist/`) |
-| `npm run preview` | Preview `dist/` locally |
-| `npm run lint` | ESLint |
-| `npm run deploy` | Manual production deploy via Vercel CLI (optional if Git auto-deploy is on) |
-
-## Environment
-
-Copy `.env.example` → `.env.local`. Set:
-
-- `VITE_SUPABASE_URL` — Supabase project URL  
-- `VITE_SUPABASE_ANON_KEY` — **Publishable** key (`sb_publishable_…`) or legacy **anon** JWT from the API settings page  
-
-If either is missing, the app runs in **offline-first localStorage** mode only.
-
-## Deploy & security
-
-See **[DEPLOY.md](./DEPLOY.md)** for Supabase SQL, Vercel env vars, PWA notes, and a **future data protection** checklist.
-
-## Repo
-
-Remote: [github.com/biswajit82232/showroom](https://github.com/biswajit82232/showroom). With Vercel **Git integration**, pushes to the production branch (e.g. `main`) trigger deploys.
-
-## How pieces connect
-
-```mermaid
-flowchart LR
-  subgraph client [Browser PWA]
-    App[React app]
-    LS[(localStorage)]
-  end
-  subgraph vercel [Vercel]
-    CDN[Static dist + SW]
-  end
-  subgraph supa [Supabase]
-    PG[(sales table)]
-  end
-  App --> CDN
-  App --> LS
-  App -->|if env set| PG
+```bash
+npm install
+env -u DATABASE_URL npm run dev
 ```
+
+Open http://127.0.0.1:3000
+
+## Data
+
+A published copy uses its own Postgres database. The host sets `DATABASE_URL`. Schema changes live in `migrations/` and run at the end of `npm run build`. This app does not use the old Supabase invoice project.
+
+When `DATABASE_URL` is unset, the site uses an in-memory [PGlite](https://pglite.dev/) database and loads the starter models from `migrations/001_models.sql`. That local database lasts for the server process, including reloads, and resets when the process stops. Leave `DATABASE_URL` unset for local runs so the app does not write to some other database.
+
+## Staff password
+
+Set `ADMIN_PASSWORD` on the host. The server compares it with the login form. The password is not put in client-side code, and it is not a `NEXT_PUBLIC_` variable.
+
+In local development only (`NODE_ENV` is not `production`), if `ADMIN_PASSWORD` is unset, the staff password is:
+
+`showroom-dev`
+
+Production ignores that fallback. If production has no `ADMIN_PASSWORD`, `/admin` stays locked.
