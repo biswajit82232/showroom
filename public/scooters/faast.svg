@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img">
+  <title>Faast F2B</title>
+  <rect width="640" height="400" fill="#e4ded2"/>
+  <circle cx="168" cy="286" r="58" fill="#e4ded2" stroke="#1a1916" stroke-width="12"/>
+  <circle cx="472" cy="286" r="58" fill="#e4ded2" stroke="#1a1916" stroke-width="12"/>
+  <circle cx="168" cy="286" r="8" fill="#1a1916"/>
+  <circle cx="472" cy="286" r="8" fill="#1a1916"/>
+  <path d="M112 246c34-70 112-70 146 0" fill="none" stroke="#1a1916" stroke-width="10" stroke-linecap="round"/>
+  <path d="M414 250c28-64 104-58 122 10" fill="none" stroke="#1a1916" stroke-width="10" stroke-linecap="round"/>
+  <path d="M220 236h168l70 62H214c-20 0-22-28 6-62z" fill="#8a8478" stroke="#1a1916" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M168 286h56" stroke="#1a1916" stroke-width="10" stroke-linecap="round"/>
+  <rect x="188" y="196" width="168" height="32" rx="6" fill="#1a1916"/>
+  <path d="M386 214l70-84" stroke="#1a1916" stroke-width="12" stroke-linecap="round"/>
+  <path d="M430 126h104" stroke="#1a1916" stroke-width="12" stroke-linecap="round"/>
+  <rect x="508" y="150" width="30" height="16" fill="#f7f4ee" stroke="#1a1916" stroke-width="6"/>
+</svg>
